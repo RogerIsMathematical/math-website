@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <!-- Heading for stuff like CSS styling -->
+    <head>
+        <title>Lessons</title>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <!-- Navigation bar for site pages -->
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+                <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+                <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main content of the page -->
+        <div>
+            <h1>Lessons</h1>
+            <p>We've created lessons for various math topics in subjects like algebra, geometry, number theory, and combinatorics</p>
+            <p>These lessons are designed to help you understand the concepts and techniques needed to solve problems in these areas. Each lesson includes explanations, examples, and practice problems to help you master the material.</p>
+            <!-- List of lessons organized by subject -->
+            <div>
+                <h2>Algebra</h2>
+                <ul>
+                    <li><a href="{{ url_for('algebra_polynomials') }}">Polynomials</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Geometry</h2>
+                <ul>
+                    <li><a href="{{ url_for('geometry_law_of_cos') }}">Law of Cosines</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Number Theory</h2>
+                <ul>
+            
+                    <li><a href="{{ url_for('num_theory_lcm_and_gcd') }}">LCM and GCD</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Combinatorics</h2>
+                <ul>
+                    <li><a href="{{ url_for('combinatorics_stars_and_bars') }}">Stars and Bars</a></li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>

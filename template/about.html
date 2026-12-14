@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>About - Math Competition Practice</title>
+    <style>
+      /* This only adds the bubble styling, no page background changes */
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        margin-left: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 20px; /* Makes it a pill/bubble shape */
+        vertical-align: middle;
+      }
+      /* specific colors for each bubble to match your screenshot */
+      .bg-green { background-color: #e6f4ea; color: #1e7e34; } 
+      .bg-blue { background-color: #f3f3ff; color: #5c5cff; } 
+      .bg-orange { background-color: #fff0e6; color: #d97706; }
+
+      .team-member h2 {
+        display: flex;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation bar -->
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+            <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('resources') }}">Resources</a></li>
+            <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+            <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+        </ul>
+      </nav>
+    
+    <!-- Main content -->
+    <div>
+      <h1>About This Website</h1>
+      <p>This website was created by students at Milpitas. The goal of this website is to provide a platform for students to practice math competition problems and improve their skills.</p>
+      <p>The website features a variety of problems from different math competitions, including AMC, AIME, and USAMO. Users can submit their answers and receive feedback on whether they are correct or not. Additionally, users can skip questions if they find them too difficult.</p>
+      <p>In the future, we plan to add more features to the website, such as a leaderboard to track users' progress and a forum for users to discuss problems and share strategies.</p>
+      <p>Thank you for visiting the website! We hope it helps you improve your math skills and enjoy practicing math competition problems.</p>
+    </div>
+
+    <!-- Team section -->
+    <div>
+      <h1>Our Team</h1>
+      
+      <div class="team-member">
+        <h2>Roger <span class="badge bg-green">President</span> <span class="badge bg-blue">Head Website Developer</span> <span class="badge bg-orange">Problem Writer</span></h2>
+        <p>Roger is a student passionate about math and programming. He is the lead developer of this website and a lead problem writer. He qualified for mathcounts and mathleague state championships with a score of 45/46 on chapter. He also got DHR in AMC 8. Outside of math, you can see him doing robotics, playing ping pong, and shouting 67</p>
+      </div>
+
+      <div class="team-member">
+        <h2>Muhammad <span class="badge bg-green">Vice-President</span> <span class="badge bg-blue">Head Problem Writer</span></h2>
+        <p>Muhammad loves math and loves participating in various math competitions. His biggest achievements include missing AIME by one question, qualifying for mathcounts and mathleague state, and making DHR on AMC 8. Outside of math, he loves to program and play ping pong and tennis.</p>
+      </div>
+
+      <div class="team-member">
+        <h2>Carter <span class="badge bg-orange">Problem Writer</span></h2>
+        <p>Carter is a student who enjoys math a lot. He is one of the problem writers of this website. He qualified for mathcounts state, mathleague state, and DHR on AMC 8</p>
+      </div>
+      <div class="team-member">
+        <h2>Kushagra <span class="badge bg-orange">Problem Writer</span></h2>
+        <p>Kushagra loves math and ping pong. He is a mathleague state qualifier and got DHR on AMC 8.</p>
+      </div>
+    </div>
+
+    <!-- Links to other pages -->
+    <div style="margin-top: 20px;">
+      <p>Practice <a href="{{ url_for('home') }}">here</a></p>
+      <p>Resources <a href="{{ url_for('resources') }}">here</a></p>
+      <p>Lessons <a href="{{ url_for('lessons') }}">here</a></p>
+    </div>
+  </body>
+</html>

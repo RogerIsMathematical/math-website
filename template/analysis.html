@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--Template for user analysis page showing stats like accuracy, streaks, etc.-->
+    <head>
+        <!--Heading for title and styling of page-->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Analysis</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <!--Navigation bar for site navigation-->
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+                <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+                <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+            </ul>
+        </nav>
+
+        <div>
+            <!-- User info -->
+            <h1>Analysis</h1>
+            <h2>Your stats</h2>
+            <ul>
+                <li>Questions Answered: {{ stats.questions_answered }}</li>
+                <li>Correct Answers: {{ stats.correct_answers }}</li>
+                <li>Accuracy: {{ stats.accuracy }}%</li>
+                <li>Current Daily Streak: {{ stats.current_streak }} day(s)</li>
+                <li>Best Daily Streak: {{ stats.best_streak }} day(s)</li>
+            </ul>
+        </div>
+        
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- Heading for stuff like CSS styling -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Log In - Math Comp Practice</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <div>
+            <!-- Log in form with fields for username and password, and a submit button -->
+            <h1>Log In</h1>
+            <form action="/login" method="post">
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" required><br><br>
+                
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password" required><br><br>
+                
+                <input type="submit" value="Sign Up">
+            </form>
+
+            <!-- Link to registration page for users who don't have an account -->
+            <p><a href="/register">Don't have an account? Sign Up</a></p>
+        </div>
+    </body>
+</html>

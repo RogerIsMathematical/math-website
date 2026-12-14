@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!--Heading for stuff like title and CSS styling-->
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <title>Difficulty scale</title>
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+                <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+                <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+            </ul>
+        </nav>
+
+        
+        <!--Add difficulty description-->
+        <div>
+            <h1>Difficulty Scale</h1>
+
+            <h2>Difficulty of 0-10:</h2>
+            <p>This is the easiest difficulty in our problems. These problems should be solvable by people who have little to none competitive math experience</p>
+
+            <h2>Difficulty of 10-20</h2>
+            <p>These problems are a bit harder and require a bit more thinking. Comparing to math competitions, the problems are around AMC 8 problems 1-20 level</p>
+
+            <h2>Difficulty of 20-30</h2>
+            <p>From here on, competitive math skills are becoming more necessary. Basic theorems like Euler's totient theorem, simple derivatives, Heron's formula, etc. are helpful. The problems are around AMC 8 20-25, AMC 10 1-10, AMC 12 1-5</p>
+
+            <h2>Difficulty of 30-40</h2>
+            <p>More thinking is required. Problems are around AMC 10 11-15, AMC 12 5-10, AIME 1-2 level</p>
+
+            <h2>Difficulty of 40-60</h2>
+            <p>Creative usage of theorems starts to come in. Problems are around AMC 10 16-20, AMC 12 11-15, AIME 3-4 level</p>
+            
+            <h2>Difficulty of 60-80</h2>
+            <p>Hard theorems, concepts, or tedious tasks now enter. Problems are around AMC 10 21-23, AMC 12 16-20, AIME 5-6</p>
+        </div>
+    </body>
+</html>

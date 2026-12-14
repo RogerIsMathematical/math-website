@@ -1,0 +1,242 @@
+/* Import Modern Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base Font */
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    color: #333;
+}
+
+/* Navigation Bar */
+nav {
+    background: #1e3c72;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+    opacity: 0.8;
+}
+
+/* Main Card */
+div {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.5s ease-in-out;
+    margin-bottom: 30px;
+}
+
+/* Dropdown Container */
+.dropdown-container {
+    margin: 18px 0;
+}
+
+/* Label */
+.dropdown-container label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #1e3c72;
+}
+
+/* Styled Select */
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    background: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* Custom arrow */
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%232a5298' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+
+    padding-right: 45px;
+}
+
+/* Hover */
+select:hover {
+    border-color: #2a5298;
+}
+
+/* Focus (same glow as input field) */
+select:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #1e3c72;
+}
+
+h2 {
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+h3 {
+    margin-top: 25px;
+    font-weight: 600;
+    color: #2a5298;
+}
+
+/* Paragraph text */
+p {
+    margin: 15px 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Input */
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: 0.25s ease;
+}
+
+/* Primary (Submit) */
+form:first-of-type button {
+    background: #2a5298;
+    color: white;
+}
+
+form:first-of-type button:hover {
+    background: #1e3c72;
+    transform: translateY(-2px);
+}
+
+/* Secondary Buttons */
+form button {
+    background: #f0f3f8;
+    color: #2a5298;
+}
+
+form button:hover {
+    background: #e0e7f5;
+    transform: translateY(-2px);
+}
+
+/* Result Styling */
+h2:last-of-type {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f4f7ff;
+    border-left: 5px solid #2a5298;
+    border-radius: 8px;
+}
+
+/* Bottom Links */
+body > p {
+    margin-top: 20px;
+    color: white;
+}
+
+body > p a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+body > p a:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+/* Smooth Fade Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Allow MathJax to use its own LaTeX font */
+mjx-container {
+    font-family: unset !important;
+    font-size: 110%;
+}
+
+/* Extra protection for nested math elements */
+mjx-container *, 
+mjx-math, 
+mjx-mi, 
+mjx-mn, 
+mjx-mo {
+    font-family: unset !important;
+}

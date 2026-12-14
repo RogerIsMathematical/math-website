@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- Heading for stuff like latex and CSS styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Math Competition Practice</title>
+
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: { fontCache: 'global' }
+    };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+
+  </head>
+  <body>
+    <!-- Navigation bar -->
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+            <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('resources') }}">Resources</a></li>
+            <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+            <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main content of the page -->
+    <div>
+      <h1>Math Competition Practice</h1>
+
+      <!-- Form to select topic and difficulty filters for questions -->
+      <form method="POST">
+        <label for="topic">Select Topic:</label>
+        <select name="topic" id="topic">
+          <option value="all">All</option>
+          <option value="Algebra">Algebra</option>
+          <option value="Geometry">Geometry</option>
+          <option value="Number Theory">Number Theory</option>
+          <option value="Combinatorics">Combinatorics</option>
+          <option value="Calculus">Calculus</option>
+          <option value="Arithmetic">Arithmetic</option>
+          <option value="Logic">Logic</option>
+        </select>
+
+        <label for="difficulty">Select Minimum <a href="{{ url_for('difficulty_scale') }}">Difficulty:</a></label>
+        <input type="number" name="difficulty_lower" min="1" max="75">
+
+        <label for="difficulty_upper">Select Maximum <a href="{{ url_for('difficulty_scale') }}">Difficulty:</a></label>
+        <input type="number" name="difficulty_upper" min="1" max="75">
+
+        <button type="submit" name="apply_filter">Get Question</button>
+      </form>
+    </div>
+
+    <!-- Display question, answer form, and solution button if question is available -->
+    <div>
+      <!-- If question is available, display question details and answer form -->
+      {% if question %}
+        <h3>Topic: {{ question.topic }}, Difficulty: {{ question.difficulty }}</h3>
+
+        <p>{{ question.prompt | safe }}</p>
+
+        <!-- Form to submit answer to question -->
+        <form method="POST">
+          <input type="number" name="answer" required>
+          <button type="submit" name="submit_answer">Submit</button>
+        </form>
+        
+        <!-- Button to skip question and get a new one -->
+        <form method="POST">
+          <button type="submit" name="next_question">Skip</button>
+        </form>
+
+        <!-- Button to see solution to question -->
+        <h3>See Solution</h3>
+        <form method="POST">
+          <input type="hidden" name="see_solution" value="true">
+          <button type="submit" name="see_solution">See Solution</button>
+        </form>
+      <!-- If no question is available -->
+      {% else %}
+        <h3>No questions match your current filters.</h3>
+      {% endif %}
+
+      <!-- If result of answer submission is available, display result -->
+      {% if result is not none %}
+        <h2>Result: {{ result }}</h2>
+      {% endif %}
+
+      <!-- If solution is available and user has clicked to see solution, display solution -->
+      {% if result == "Solution shown" and solution %}
+        <h2>Solution:</h2>
+        <p>{{ solution | safe }}</p>
+      {% endif %}
+
+    </div>
+
+    <!-- Footer with links to other pages -->
+    <p>Want to go to know more? Click <a href="{{ url_for('about') }}">here</a></p>
+    <p><a href="{{ url_for('logout') }}">Log Out</a></p>
+
+  </body>
+</html>

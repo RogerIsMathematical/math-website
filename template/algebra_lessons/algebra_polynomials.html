@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Heading for stuff like latex and CSS styling -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <script>
+        window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        svg: { fontCache: 'global' }
+        };
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Polynomials</title>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}"></a><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></li>
+                <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <h1>Polynomials</h1>
+            <p>A polynomial is an expression consisting of a type of variable, constants, and coefficients. For example, $x^2 + x + 1$.</p>
+            <p>A degree of a polynomial is the highest power of a variable in that expression. For the example above, the degree would be $2$.</p>
+            <p>A root is a value that when plugged into the variable, results in the polynomial giving an answer of $0$. A polynomial with degree $n$ with always have n roots, real or not real and not necessarily distinct.</p>
+            <p>Usually in math contests, polynomials of degree $1$ and $2$ are most focused on. Solving a degree $1$ polynomial is easy using linear algebra</p>
+            <p>However, solving a degree $2$ polynomial is different. A degree $2$ poylnomial would have the form of $ax^2+bx+c$.</p>
+            <p>To find the root, we need to set the expression to $0$. Now we have $ax^2+bx+c=0$.</p>
+            <p>Divide both sides by $a$: $x^2+\frac{b}{a}x+\frac{c}{a} = 0$</p>
+            <p>Complete the square on both sides: $(x+\frac{b}{2a})^2+\frac{c}{a}-\frac{b^2}{4a^2} = 0$</p>
+            <p>Move everything outside the square onto the other side: $(x+\frac{b}{2a})^2 = \frac{b^2}{4a^2}-\frac{c}{a}$</p>
+            <p>Group the other side: $(x+\frac{b}{2a})^2 = \frac{b^2-4ac}{4a^2}$</p>
+            <p>Take square root of both sides: $x+\frac{b}{2a} = \pm\frac{\sqrt{b^2-4ac}}{2a}$</p>
+            <p>Isolate x: $x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$</p>
+            <p>This is also known as the quadratic formula.</p>
+        </div>
+</html>

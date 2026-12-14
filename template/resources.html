@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <!-- Heading for stuff like CSS styling -->
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <title>Resources</title>
+    </head>
+
+    <body>
+        <!-- Navigation bar for site-wide navigation -->
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('about') }}"><img src="{{ url_for('static', filename='MMOlogo.png') }}" width="50" height="50" alt="Logo"></a></li>
+                <li><a href="{{ url_for('home') }}">Math Competition Practice</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('resources') }}">Resources</a></li>
+                <li><a href="{{ url_for('lessons') }}">Lessons</a></li>
+                <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main content of the page -->
+        <div>
+            <h1>Resources</h1>
+            <p>Here are some resources that can help you prepare for math competitions:</p>
+            
+            <!--List of resources by category-->
+            <h3>Past Problems & Archives</h3>
+            <p>Past <a href="https://artofproblemsolving.com/wiki/index.php/AMC_8_Problems_and_Solutions">AMC 8 Problems and Solutions</a></p>
+            <p>Past <a href="https://artofproblemsolving.com/wiki/index.php/AMC_10_Problems_and_Solutions">AMC 10 Problems and Solutions</a></p>
+            <p>Past <a href="https://artofproblemsolving.com/wiki/index.php/AMC_12_Problems_and_Solutions">AMC 12 Problems and Solutions</a></p>
+            <p>Past <a href="https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions">AIME Problems and Solutions</a></p>
+            <p>Harvard-MIT Math Tournament <a href="https://www.hmmt.org/www/archive/problems">(HMMT) Archive</a></p>
+            <p>Berkeley Math Tournament <a href="https://berkeley.mt/resources/archives/">(BMT) Archive</a></p>
+            <p>Princeton University Math Competition <a href="https://pumac.princeton.edu/archives">(PUMaC) Archive</a></p>
+            <p>Carnegie Mellon Informatics and Mathematics Competition <a href="https://cmimc.math.cmu.edu/math/past-problems">(CMIMC) Archive</a></p>
+
+            <h3>Training & Learning Platforms</h3>
+            <p>Comprehensive Roadmaps and Handouts: <a href="https://www.omegalearn.org/">OmegaLearn</a></p>
+            <p>Adaptive Practice System: <a href="https://artofproblemsolving.com/alcumus">AoPS Alcumus</a></p>
+            <p>Regional and national math competition resources: <a href="https://live.poshenloh.com/math-contests">Po-Shen Loh's Database</a></p>
+            <p>Advanced Olympiad Handouts: <a href="https://web.evanchen.cc/problems.html">Evan Chen's Handouts</a></p>
+            <p>Mock Exam Generator: <a href="https://amctrivial.com/">AMC Trivial</a></p>
+            <p>Video Tutorials and Explanations: <a href="https://www.youtube.com/@MAAOMC">MAA American Mathematics Competitions YouTube</a></p>
+
+            <h3>Other Competitions</h3>
+            <p>Middle School Prep: <a href="https://www.mathcounts.org/programs/competition-series/past-competitions">MATHCOUNTS</a></p>
+            <p>International Math: <a href="https://purplecomet.org/">Purple Comet! Math Meet</a></p>
+            <p>Logic and Thinking: <a href="https://mathkangaroo.org/mks/practice/">Math Kangaroo</a></p>
+        </div>
+    </body>
+</html>
