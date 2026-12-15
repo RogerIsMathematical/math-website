@@ -5,6 +5,23 @@ import sqlite3
 import random
 import os
 from datetime import date, timedelta
+import math
+import statistics
+
+# Goals
+# Develop a way for the questions to be chosen with probability based on user's stats
+#   Difficulty
+#       Based on last 20-30 questions
+#       Normal distribution around user's average/median difficulty?
+#   Topic
+
+# Constants
+# Adaptive difficulty parameters
+RECENT_WINDOW = 25
+MIN_HISTORY = 5
+TARGET_ACCURACY = 0.6
+SHIFT_FRACTION = 1.0
+SIGMA_FRACTION = 0.25
 
 # Initialize database for user accounts and attempt tracking
 def init_db():
@@ -46,6 +63,10 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-change-me") # Needed fo
 
 # Math questions and answers
 questions = return_questions()
+
+# Map question id to diff
+difficulty_by_id = {q_id: q.difficulty for q_id, q in questions.items()}
+
 
 # Create a User object with methods to record attempts and calculate stats
 class User:
@@ -132,6 +153,50 @@ class User:
             "best_streak": best_streak
         }
 
+    def get_recent_attempts(self, limit):
+        conn = sqlite3.connect("users.db")
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT question_num, correct
+            FROM attemps
+            WHERE username = ?
+            ORDER BY id DESC
+            LIMIT ?
+        """, (self.username,limit))
+        rows = cursor.fetchall()
+        conn.close()
+        return rows
+
+    # Pick a question id, with difficulty drawn from normal distrib around user's target
+    def pick_adaptive_question(self, candidate_ids, difficulty_by_id):
+        levels = list(difficulty_by_id.values())
+        low, high = min(levels), max(levels)
+        spread = max(high - low, 1)
+
+        recent = [
+            (difficulty_by_id[q], c)
+            for q, c in self.get_recent_attemps(RECENT_WINDOW)
+            if q in difficulty_by_id
+        ]
+
+        if len(recent) < MIN_HISTORY:
+            # Pick middle not enough data
+            target = (low+high)/2
+        else:
+            center = statistics.median(d for d, _ in recent)
+            accuracy = sum(c for _, c in recent) / len(recent)
+
+            # Adjust target based on accuracy
+            target = center + (accuracy - TARGET_ACCURACY) * SHIFT_FRACTION * spread
+            target = max(low, min(high, target))
+
+        sigma = SIGMA_FRACTION * spread
+        weight = [
+            math.exp(-((difficulty_by_id[q] - target)**2) / (2 * sigma ** 2)) + 1e-9
+            for q in candidate_ids
+        ]
+        return random.choices(candidate_ids, weights=weight, k=1)[0]
+
 # Make function to generate question based on filter
 def generate_question():
     # Get current filter settings from website
@@ -161,7 +226,10 @@ def generate_question():
         session["used_ques"] = []
         unused = list(available_ids)
 
-    q_id = random.choice(unused) # Select random question from unused pool
+    if "user" in session: # Select optimized question from unused pool
+        q_id = User(session["user"]).pick_adaptive_question(unused, difficulty_by_id)
+    else:
+        q_id = random.choice(unused)
 
     # Store current question ID and mark it as used in session
     session["used_ques"].append(q_id)
